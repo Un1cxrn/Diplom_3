@@ -1,15 +1,10 @@
-import random
-import string
+import time
 
 
 def generate_email():
-    return f"{generate_random_string()}@example.com"
+    current_time = int(time.time())
+    return f'aleksei_stepanov_57_{current_time}@yandex.ru'
 
 
 def generate_password():
-    return generate_random_string()
-
-
-def generate_random_string(length=10):
-    letters = string.ascii_lowercase
-    return ''.join(random.choice(letters) for _ in range(length))
+    return '123456'

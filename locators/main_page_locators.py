@@ -1,9 +1,9 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.action_chains import ActionChains
+
 
 class MainPageLocators:
-    LOGIN_BUTTON = (By.XPATH, '//*[@id="root"]/div/main/section[2]/div/button')
-    ACCOUNT_BUTTON = (By.XPATH, '//*[@id="root"]/div/header/nav/a/p')
+    LOGIN_BUTTON = (By.XPATH, "//button[text()='Войти в аккаунт']")
+    ACCOUNT_BUTTON = (By.XPATH, "//p[text()='Личный Кабинет']")
 
 
 class ConstructorPageLocators:
@@ -27,12 +27,12 @@ class ConstructorPageLocators:
 
 
 class LoginPageLocators:
-    EMAIL_INPUT = (By.XPATH, '//*[@id="root"]/div/main/div/form/fieldset[1]/div/div/input')
-    PASSWORD_INPUT = (By.XPATH, '//*[@id="root"]/div/main/div/form/fieldset[2]/div/div/input')
-    LOGIN_BUTTON = (By.XPATH, '//*[@id="root"]/div/main/div/form/button')
+    EMAIL_INPUT = (By.XPATH, "//input[@type='text' and @name='name']")
+    PASSWORD_INPUT = (By.XPATH, "//input[@type='password']")
+    LOGIN_BUTTON = (By.XPATH, "//button[text()='Войти']")
 
 
 class AccountPageLocators:
     CONSTRUCTOR_BUTTON = (By.XPATH, "//p[text()='Конструктор']")
-    LOGO = (By.XPATH, '//header//a')
+    LOGO = (By.XPATH, "//header//a")
     LOGOUT_BUTTON = (By.XPATH, "//button[text()='Выход']")

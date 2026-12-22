@@ -2,9 +2,8 @@ import pytest
 import requests
 from selenium import webdriver
 
+from constants import BASE_URL
 from helpers import generate_email, generate_password
-
-BASE_URL = "https://stellarburgers.education-services.ru"
 
 
 @pytest.fixture(params=["chrome", "firefox"])
@@ -26,5 +25,6 @@ def registered_user():
         f"{BASE_URL}/api/auth/register",
         json={"email": email, "password": password, "name": "Булка"},
     )
-    assert response.status_code == 200, response.text
+    if response.status_code != 200:
+        raise RuntimeError(f"Не удалось создать пользователя: {response.text}")
     return {"email": email, "password": password}

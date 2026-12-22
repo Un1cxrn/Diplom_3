@@ -4,6 +4,7 @@ from selenium.webdriver.common.by import By
 
 from pages.main_page import MainPage
 from pages.order_page import OrderFeedPage
+from locators.order_feed_locators import OrderFeedLocators
 
 
 @allure.feature("Лента заказов")
@@ -70,10 +71,8 @@ class TestOrderFeed:
             deadline = time.time() + 20
             found = False
             while time.time() < deadline:
-                items = driver.find_elements(
-                    By.XPATH, "//ul[contains(@class, 'OrderFeed_orderListReady')]/li"
-                )
-                if any(order_number in item.text for item in items):
+                items = feed_page.find_elements(OrderFeedLocators.IN_PROGRESS_ORDERS)
+                if any(int(order_number) == int(item.text) for item in items if item.text.isdigit()):
                     found = True
                     break
                 time.sleep(1)
@@ -81,4 +80,4 @@ class TestOrderFeed:
 
         with allure.step("Проверить, что номер есть в списке"):
             in_progress = feed_page.get_in_progress_orders_text()
-            assert any(int(order_number) == int(item) for item in in_progress)
+            assert any(int(order_number) == int(item) for item in in_progress if item.isdigit())

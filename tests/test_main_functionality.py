@@ -1,8 +1,7 @@
 import allure
-import pytest
-
 from pages.main_page import MainPage
 from locators.main_page_locators import ConstructorPageLocators
+
 
 @allure.feature("Основная функциональность")
 class TestMainFunctionality:
@@ -66,5 +65,5 @@ class TestMainFunctionality:
         with allure.step("Перетащить ингредиент в конструктор"):
             page.drag_first_ingredient_to_constructor()
         with allure.step("Проверить, что счётчик увеличился"):
-            page.wait.until(lambda d: page.get_ingredient_counter() != initial)
+            page.wait_until(lambda d: page.get_ingredient_counter() != initial)
             assert page.get_ingredient_counter() != initial
